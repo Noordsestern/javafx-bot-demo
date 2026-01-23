@@ -1,0 +1,22 @@
+[project]
+name = "javafx-bot"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "robotframework>=7.4.1",
+    "robotframework-javagui>=0.2.0",
+    "rpaframework>=31.1.0",
+]
+
+[tool.purjo.topics."My Topic in BPMN"]
+name = "My Test in Robot"
+on-fail = "ERROR"
+process-variables = true
+
+[tool.purjo.topics."Guten Tag"]
+name = "Guten Tag"
+on-fail = "ERROR"
+process-variables = true
+pythonpath = ["./lib", "resources"]
