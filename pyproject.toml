@@ -10,13 +10,12 @@ dependencies = [
     "rpaframework>=31.1.0",
 ]
 
-[tool.purjo.topics."My Topic in BPMN"]
-name = "My Test in Robot"
-on-fail = "ERROR"
+[tool.purjo.topics."transfer_data"]
+name = "Reiseantrag Ausfüllen"
+on-fail = "FAIL"
 process-variables = true
+pythonpath = ["resources"]
 
-[tool.purjo.topics."Guten Tag"]
-name = "Guten Tag"
-on-fail = "ERROR"
-process-variables = true
-pythonpath = ["./lib", "resources"]
+[dependency-groups]
+dev = ["robotframework-robocop>=7.2.0"]
+test = ["robotframework-camunda>=2.0.3"]
