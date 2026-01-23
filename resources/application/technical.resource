@@ -1,7 +1,7 @@
 *** Settings ***
 Library    RPA.Desktop
 
-Keyword Tags    robot:flatten
+Keyword Tags    robot:flatten    technical
 
 *** Keywords ***
 Alles im aktuellen Textfeld markieren

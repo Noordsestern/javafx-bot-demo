@@ -1,19 +1,19 @@
 *** Settings ***
 Resource    technical.resource
 
+Keyword Tags    functional
+
 *** Keywords ***
 Login Mit Benutzer Und Passwort
-    [Arguments]    ${benutzer}    ${passwort}
+    [Arguments]    ${benutzer}    ${passwort: Secret}
     Benutzernamen Eingeben    ${benutzer}
 
     GROUP    Zu Passwort navigieren
         TAB Taste Drücken
     END
 
-    Passwort Eingeben    ${passwort}
-
+    Passwort Eingeben    ${passwort.value}
     ENTER Taste Drücken
-    Log    Logged in successfully.
 
 Benutzernamen Eingeben
     [Arguments]    ${benutzer}
