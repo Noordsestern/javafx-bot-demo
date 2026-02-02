@@ -1,6 +1,6 @@
 *** Settings ***
 Resource            ../resources/application/business.resource
-Resource            ../resources/tasks.resource
+Resource            ../resources/suite_tasks.resource
 Library             json
 
 Task Setup          Starte Application
