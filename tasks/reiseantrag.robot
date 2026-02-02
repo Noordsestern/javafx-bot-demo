@@ -1,6 +1,7 @@
 *** Settings ***
 Resource            ../resources/application/business.resource
 Resource            ../resources/tasks.resource
+Library             json
 
 Task Setup          Starte Application
 Task Teardown       Cleanup After Task
@@ -17,8 +18,13 @@ Task Teardown       Cleanup After Task
 ...             gestellte_mahlzeiten=True
 ...             bemerkung=Keine besonderen Bemerkungen.
 
+${PROD}         ${TRUE}
+
 
 *** Tasks ***
 Reiseantrag Ausfüllen
     Einloggen
+    IF    "${PROD}" == "True"
+        ${antrag}    Loads    ${antrag}
+    END
     Reiseantrag ausfüllen    ${antrag}

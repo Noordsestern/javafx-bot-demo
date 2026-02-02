@@ -14,8 +14,8 @@ ${APPLICATION_PROCESS}          None
 
 *** Keywords ***
 Starte Application
+    [Tags]    robot:flatten
     ${local_process}    Process.Start Process
-    ...    sudo
     ...    /home/markus/repos/imbus/camunda7-rpa-example/apps/legacy-desktop-app/build/image/bin/legacy-desktop-app
     VAR    ${APPLICATION_PROCESS}    ${local_process}    scope=TASK
     Sleep    ${APPLICATION_STARTUP_DELAY}
